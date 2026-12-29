@@ -133,8 +133,9 @@ Needs Blender 5.x and the Noto Sans variable font.
 
 ```
 ./preview.sh big-benny     # quick look: characters/big-benny/previews/sheet.jpg
+./build.sh --export         # models only, two at a time, no GPU
 ./build.sh big-benny       # export and check one character
-./build.sh                 # everyone, three at a time
+./build.sh                 # everyone, one at a time on the GPU
 python3 scripts/gallery.py # refresh this page (needs Pillow)
 ```
 

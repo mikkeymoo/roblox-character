@@ -624,9 +624,9 @@ def buff_bruno(dressed):
         col = over(col, "#d7263d", edge * 1.0)
         logo = words(["IRON", "NOODLE"], "#d7263d", "#2b2d38", arch=.06)
         im, al = q.stamp(logo, 0, q.L * .47, .56)
-        # flatten the abs under the logo, or the grooves cut through the letters
+        # fill the grooves under the logo so they do not cut the letters; never lower, or the abs poke through
         calm = ss(1.3, .9, mound(q.P[..., 0], q.P[..., 2], 0, .52, .34, .22, 0, 4)) * (q.N[..., 1] < 0)
-        col, h = over(col, im, al), dh * (1 - .85 * calm) + r * .004 + al * .004
+        col, h = over(col, im, al), np.maximum(dh, .056 * calm) + r * .004 + al * .004
         im, al = q.stamp(words(["NO SKIP", "ARM DAY"], "#2b2d38"), q.W / 2, q.L * .55, .62)
         return over(col, im, al), h + edge * .012
     c.surf("LowerTorso", rows, rib, splits=((9, "UpperTorso"),), tag=("torso", list(np.linspace(.1, 1.2, 25)), None))
@@ -933,9 +933,9 @@ def skateboard(c, x, y, z0, z1, part="RightHand"):
     zc, half = (z0 + z1) / 2, (z1 - z0) / 2
     n = 26
     a = np.linspace(0, 2 * math.pi, 721)
-    outline = np.stack([np.sign(np.cos(a)) * np.abs(np.cos(a)) ** .35 * W / 2, np.sign(np.sin(a)) * np.abs(np.sin(a)) ** .35 * T / 2], 1)
+    outline = np.stack([np.sign(np.cos(a)) * np.abs(np.cos(a)) ** .35 * W / 2, np.sign(np.sin(a)) * np.abs(np.sin(a)) ** .35 * T / 2, 0 * a], 1)
     # even spacing: points bunched at the corners starve the middle of the deck art of texels
-    px_, py_ = walk(outline, 33)[:-1].T
+    px_, py_, _ = walk(outline, 33)[:-1].T
 
     def kick(u):
         return -.16 * max(0, abs(u) - .7) ** 2 / .09

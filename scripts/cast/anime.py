@@ -26,8 +26,8 @@ class Hero(Figure):
         return {bone: 1.0} if bone else super().weights(part, p)
 
     # Coarser round shapes keep the layered outfits inside the 20,000 triangle budget.
-    def ball(self, part, c, r, paint, segs=14, rows=9, **kw):
-        return super().ball(part, c, r, paint, round(segs * .8) if segs > 9 else segs, round(rows * .8) if rows > 6 else rows, **kw)
+    def ball(self, part, c, r, paint, segs=14, rows=9, *shape, **kw):
+        return super().ball(part, c, r, paint, round(segs * .8) if segs > 9 else segs, round(rows * .8) if rows > 6 else rows, *shape, **kw)
 
     def limb(self, kind, a, b, keys, paint, off=0.0, rings=12, segs=16, **kw):
         if self.dressed:

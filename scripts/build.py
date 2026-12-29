@@ -1,4 +1,4 @@
-"""Build and export characters: blender -b --factory-startup -P scripts/build.py -- [--quick] [slug ...]"""
+"""Build and export characters: blender -b --factory-startup -P scripts/build.py -- [--quick | --export] [slug ...]   (--export writes models and textures but skips the GPU renders)"""
 import json
 import math
 import sys
@@ -15,6 +15,7 @@ from kit import PARENT, Image  # noqa: E402  (Pillow from .deps)
 import numpy as np  # noqa: E402
 
 ROOT = HERE.parent
+EXPORT_ONLY = "--export" in sys.argv
 
 
 def reset():
@@ -78,6 +79,8 @@ def stage():
 
 
 def shoot(cam, path, yaw, center, size, res=(800, 1000), pitch=.12, floor=None):
+    if EXPORT_ONLY:
+        return
     s = bpy.context.scene
     s.render.resolution_x, s.render.resolution_y = res
     d = Vector((math.sin(yaw) * math.cos(pitch), -math.cos(yaw) * math.cos(pitch), math.sin(pitch)))
@@ -183,4 +186,4 @@ def main(slugs, quick):
 
 
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-main([a for a in args if a != "--quick"], "--quick" in args)
+main([a for a in args if not a.startswith("--")], "--quick" in args)
