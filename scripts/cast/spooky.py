@@ -1008,7 +1008,7 @@ def plague_doc(dressed):
             col = over(col, "#e6fff8", (np.hypot(a_ + .05, b_ - .055) < .042) * 1.0)
             col = over(col, "#e6fff8", (np.hypot(a_ - .06, b_ + .055) < .018) * 1.0)
             return col, q.zero
-        rot = np.stack([u, n, v], 1)
+        rot = np.stack([-u, n, v], 1)  # right-handed, or the lens turns inside out
         c.ball("Head", p + n * .03, (.17, .06, .17), lens, 18, 9, rot=rot, ao=False)
         for k in range(8):
             a_ = k * math.pi / 4
@@ -1123,7 +1123,7 @@ def jester_giggles(dressed):
         prof = [(r0, .02, 0), ((r0 + r1) / 2, .05 - sag * .4, .6), (r1, -sag, 1), (r1 + .012, -sag - .03, 1), (r1 - .02, -sag - .05, 1),
                 ((r0 + r1) / 2, -sag * .4 - .04, .6), (r0, -.06, 0)]
         rows = []
-        for r, dz, k in prof:
+        for r, dz, k in prof[::-1]:  # the outer edge must climb the axis or the frill is inside out
             wave = np.sin(a * n) * amp * k
             rows.append(np.array(center) + u * (np.cos(a) * r)[:, None] + v * (np.sin(a) * r)[:, None] + axis * (dz + wave)[:, None])
 

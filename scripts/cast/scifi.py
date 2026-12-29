@@ -127,7 +127,7 @@ def slab(c, part, center, size, paint, r=None, bevel=None, R=None, taper=1.0, k=
 
     def ring(inset, z, s):
         ww, dd = max(w * s - inset, .004), max(d * s - inset, .004)
-        rr = max(min(r - inset * .5, ww, dd), .002)
+        rr = max(min(r - inset * .5, ww * .98, dd * .98), .002)  # a full radius merges corner points and opens the cap
         pts = [(0, dd)]
         for cx, cy, a0 in ((-1, 1, .5), (-1, -1, 1.0), (1, -1, 1.5), (1, 1, 0.0)):
             if cx == 1 and cy == -1:
@@ -762,6 +762,7 @@ def bolt_3000(dressed):
                                 plates=[(.5, .55, .24, .55, None, .02)], seed=4), 16, 32, rim=(False, False))
     c.torso(-.45, .3, 0, hard("#4a5064", .5, .4, lines=[(-.5, .5, .5, .5), (0, 0, 0, .5)], bolts=[(x / 8, .75) for x in range(-4, 4)], seed=6), 7, 28,
             rim=(False, False))
+    ribs_n, hose_segs, joint_segs = (20, 10, 12) if dressed else (14, 8, 10)  # plain body: 1248 tris per leg
     for s in (1, -1):
         part = side_name(s)
         c.ball(part + "UpperArm", limb_point(c, s, "Arm", .02), (.21, .22, .21), casing(lines=[(-.5, .5, .5, .5)], bolts=[(.25 * s, .72), (.25 * s, .3)], seed=7), 12, 8)
@@ -783,9 +784,9 @@ def bolt_3000(dressed):
             p = [w + d * u + x * k * v for u, v in ((.04, .08), (.17, .2), (.32, .17), (.4, .05))]
             c.tube(part + "Hand", p, [.065, .072, .06, .03], hard(red, .5, .4, edge=False), 8, share="claw")
         # legs
-        c.ball(part + "UpperLeg", limb_point(c, s, "Leg", .02), (.17, .17, .17), brassp, 12, 8, share="hip")
-        xs = np.linspace(.08, 1.1, 20)
-        c.limb("Leg", .08, 1.1, [(x, .135 if i % 2 else .1, .135 if i % 2 else .1) for i, x in enumerate(xs)], hose, rings=20, segs=10, rim=(False, False),
+        c.ball(part + "UpperLeg", limb_point(c, s, "Leg", .02), (.17, .17, .17), brassp, joint_segs, 8 if dressed else 7, share="hip")
+        xs = np.linspace(.08, 1.1, ribs_n)
+        c.limb("Leg", .08, 1.1, [(x, .135 if i % 2 else .1, .135 if i % 2 else .1) for i, x in enumerate(xs)], hose, rings=ribs_n, segs=hose_segs, rim=(False, False),
                sides=(s,), ao=False)
         c.limb("Leg", .98, 1.52, [(.98, .17, .18), (1.08, .2, .22), (1.52, .25, .27)],
                casing(lines=[(-.5, .25, .5, .25)], plates=[(0, .62, .22, .45, cream, .02)], bolts=[(-.07, .14), (.07, .14)], seed=9), rings=5, segs=12,
@@ -793,7 +794,7 @@ def bolt_3000(dressed):
         slab(c, part + "Foot", (s * .34, -.17, -2.05), (.5, .84, .3), casing(plates=[(0, .5, .2, .5, cream, .014)], bolts=[(-.12, .5), (.12, .5)], seed=10),
              .15, R=rot(z=.1 * s))
         slab(c, part + "Foot", (s * .34, -.17, -2.2), (.56, .9, .12), hard("#3a3f52", .4, .4), .16, R=rot(z=.1 * s))
-        c.ball(part + "Foot", (s * .33, .0, -1.88), (.2, .2, .1), brassp, 12, 7, share="ankle")
+        c.ball(part + "Foot", (s * .33, .0, -1.88), (.2, .2, .1), brassp, joint_segs, 7 if dressed else 6, share="ankle")
     if not dressed:
         return c
 

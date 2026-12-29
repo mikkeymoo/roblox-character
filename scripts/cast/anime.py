@@ -326,7 +326,9 @@ def sleeve_shape(c, s, a, b, keys, paint, kind="Arm", drop=None, wave=0, n=0, ri
         P += [ring(b, .86), ring(b - .16, .72)]
         at += [b, b]
     tip = side + ("Hand" if kind == "Arm" else "Foot")
-    part, splits = c._split(at, [(mid, f"{side}Lower{kind}"), (end, tip)], f"{side}Upper{kind}")
+    # A sleeve that stops short of the wrist must not hand its turned-in cuff to the hand mesh: alone, that cup is inside out.
+    joints = [(mid, f"{side}Lower{kind}")] + ([(end, tip)] if b > end + .1 else [])
+    part, splits = c._split(at, joints, f"{side}Upper{kind}")
     return c.surf(part, P, paint, splits=splits, side=-s, tag=((kind, side), at, None), limb_end=end + .1, bump=bump)
 
 
