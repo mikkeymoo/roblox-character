@@ -1220,7 +1220,7 @@ def capy_pete(dressed):
         return c.finish(1.1, 1.38)
     c.hands(.2, body)
     c.torso(.85, 1.4, .012, body, 7, 26, rim=(False, False))
-    c.limb("Leg", .6, 1.27, lk, body, rings=8, segs=16, rim=(False, False))
+    c.limb("Leg", .2, 1.27, lk, body, rings=10, segs=16, rim=(False, False))
     c.barefoot(.3, -1.66, .76, .44, .3)
 
     c.on("shoes")

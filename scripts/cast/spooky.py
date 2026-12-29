@@ -760,6 +760,7 @@ def ghost_bride_vesper(dressed):
     c.torso(.95, 1.55, 0, pale, 6, 28, rim=(False, False))
     c.limb("Arm", -.05, 1.4, ak, pale, rings=10, rim=(False, False))
     c.hands(.16)
+    c.limb("Leg", -.1, 1.74, LEG, pale, rings=8, segs=10, rim=(False, False))  # hidden by the gown, but R15 needs every leg part
 
     def gown(q):
         z = q.P[..., 2]

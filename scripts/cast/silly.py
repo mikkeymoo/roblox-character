@@ -1029,7 +1029,7 @@ def blaze_brooks(dressed):
     c.ears(2.06, .14)
     c.nose(2.03, (.09, .09, .09))
     if not dressed:
-        c.nude(1.58, ak, 1.12, MAN_LK, 1.24, (.32, -1.88, .8, .44, .34), hand=.17, unitard=True)
+        c.nude(1.58, ak, 1.12, MAN_LK, 1.3, (.32, -1.88, .8, .44, .34), hand=.17, unitard=True)
         return c
     bare_hands(c, .2, leather("#8a5a30", 21, .08))
     base = "#b98e52"

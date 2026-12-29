@@ -1115,7 +1115,7 @@ def pilot_hana(dressed):
     leg = [(-.2, .19, .23), (.1, .2, .24), (.72, .13, .14), (1.0, .14, .155), (1.55, .1, .11)]
     hip = shiny(white, None, .55, suit)
     c.on("bottom")
-    c.trousers(.12, leg, 1.02, hip, sided(lambda s: shiny(white, None, .55, leg_fx(s))), rings=13, segs=20, bump=.8)
+    c.trousers(.12, leg, 1.32, hip, sided(lambda s: shiny(white, None, .55, leg_fx(s))), rings=13, segs=20, bump=.8)
 
     c.on("collar")
 

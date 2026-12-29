@@ -384,6 +384,7 @@ def neon_vex(dressed):
     # skin that still shows
     c.on("body")
     hand(c, -1, .155, skin(tone, blush), share="skin")
+    c.limb("Arm", .95, 1.34, [(.95, .085, .09), (1.34, .085, .09)], skin(tone, blush), rings=7, segs=12, sides=(-1,), rim=(False, False))  # wrist
 
     c.on("shirt")
     c.torso(.0, 1.44, .02, cloth("#3a3a48", folds=.5, seed=12, rib=0), 10, 24, rim=(False, True))
@@ -965,6 +966,7 @@ def zorp(dressed):
     c.on("body")
     hand(c, 1, .16, skin(tone, blush), share="skin")
     hand(c, -1, .16, skin(tone, blush), share="skin")
+    c.limb("Arm", .8, 1.18, [(.8, .085, .09), (1.18, .085, .09)], skin(tone, blush), rings=7, segs=12, rim=(False, False))  # wrists
 
     def joggers(q):
         L = q.L
