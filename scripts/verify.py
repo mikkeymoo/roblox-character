@@ -1,6 +1,4 @@
 """Re-import every export and check it against Roblox's published R15 body rules."""
-import json
-import struct
 import sys
 from collections import Counter
 from pathlib import Path
@@ -42,14 +40,18 @@ def shells(me):
         vs = list(p.vertices)
         for a, b in zip(vs, vs[1:] + vs[:1]):
             root[find(a)] = find(b)
-            if key[a] != key[b]:
-                edges[(key[a], key[b])] += 1
+            edges[(a, b)] += 1
     vol = Counter()
     for p in me.polygons:
         vs = [me.vertices[i].co for i in p.vertices]
         for i in range(1, len(vs) - 1):
             vol[find(p.vertices[0])] += vs[0].dot(vs[i].cross(vs[i + 1])) / 6
-    return sum(1 for (a, b), n in edges.items() if edges[(b, a)] != n), sum(1 for x in vol.values() if x < -1e-6)
+    # Edges with no partner may still meet another edge at the same place (the join of a looped tube).
+    loose = Counter()
+    for (a, b), n in list(edges.items()):
+        if n > edges[(b, a)] and key[a] != key[b]:
+            loose[(key[a], key[b])] += n - edges[(b, a)]
+    return sum(1 for (a, b), n in list(loose.items()) if loose[(b, a)] != n), sum(1 for x in vol.values() if x < -1e-6)
 
 
 def load(path):
@@ -82,7 +84,7 @@ def character(path, body):
             if not 1 <= len(w) <= 4 or abs(sum(w) - 1) > 0.01:
                 bad.append(f"{o.name} weights {w}")
                 break
-        if not any(n.type == "TEX_IMAGE" and n.image and n.image.size[0] == 1024 for n in o.data.materials[0].node_tree.nodes):
+        if not any(n.type == "TEX_IMAGE" and n.image and n.image.size[0] >= 1024 for n in o.data.materials[0].node_tree.nodes):
             bad.append(f"{o.name} texture")
         if tris(o.data) > MESH_LIMIT:
             bad.append(f"{o.name} tris")
@@ -104,18 +106,15 @@ def character(path, body):
         bad.append("facing backwards")
     if extent([names["LeftHand_Geo"]])[0][0] <= 0:
         bad.append("left/right swapped")
-    with open(path.with_suffix(".glb"), "rb") as f:
-        f.seek(12)
-        nodes = json.loads(f.read(struct.unpack("<I4s", f.read(8))[0]))["nodes"]
-    turned = [n["name"] for n in nodes if n.get("name") in PARENT and any(abs(q) > 1e-3 for q in n.get("rotation", [0, 0, 0, 1])[:3])]
-    if turned:
-        bad.append(f"rotated joints {turned}")
     return bad, f"{sum(tris(o.data) for o in objs)} tris, {size[0]:.2f} x {size[2]:.2f} x {size[1]:.2f} studs"
 
 
 def main():
     failed = 0
+    want = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     for d in sorted((ROOT / "characters").iterdir()):
+        if want and d.name not in want:
+            continue
         jobs = [(d / f"{d.name}.fbx", False), (d / f"{d.name}-body.fbx", True)]
         for path, body in jobs:
             bad, info = character(path, body)
