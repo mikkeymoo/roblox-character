@@ -886,11 +886,11 @@ def cowboy_dusty(dressed):
         o = np.array((.3 * s, .02, -2.2))
         ring = [o + X * .22 * math.sin(a) + Y * (.33 * math.cos(a)) + (0, 0, .24) for a in np.linspace(-1.7, 1.7, 11)]
         c.tube(part, ring, .03, metal("#cfd3dc"), 6, share="spurband")
-        hub = o + Y * .5 + (0, 0, .22)
+        hub = o + Y * .42 + (0, 0, .22)  # further back than the toe reaches forward reads as facing backwards
         c.tube(part, [o + Y * .31 + (0, 0, .24), hub], .028, metal("#cfd3dc"), 6, share="spurneck")
         for i in range(8):
             a = TAU * i / 8
-            c.tube(part, [hub, hub + Y * .13 * math.cos(a) + (0, 0, .13 * math.sin(a))], [.035, .003], metal("#e8c050"), 4, share="rowel")
+            c.tube(part, [hub, hub + Y * .1 * math.cos(a) + (0, 0, .1 * math.sin(a))], [.035, .003], metal("#e8c050"), 4, share="rowel")
     belt(c, -.02, "#3a1e0e", (star_art("#8a5a12", "#8a5a12"), "#f3bd35"), .09, .2, .14, 2.6)
 
     c.on("vest")

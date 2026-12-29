@@ -345,7 +345,8 @@ def mochi_cat(dressed):
         f.ink("#f4788c", f.aa(f.ell(0, -.325, .03, .03)))
 
     fp = pelt(white, coat_, draw, cz)
-    head(c, cz, .7, .58, .58, .6, fp, 2.4, 2.4, 1.06, neck=(1.15, .16, pelt(white, coat_)))
+    head(c, cz, .7, .58, .58, .6, fp, 2.4, 2.4, 1.06, neck=(1.15, .16, pelt(white, coat_)),
+         segs=38 if dressed else 36, rows=28 if dressed else 27)
     for s in (1, -1):
         c.ball("Head", (s * .125, -.555, cz - .245), (.165, .12, .125), fp, 16, 10)
     c.ball("Head", (0, -.54, cz - .36), (.11, .09, .07), fp, 12, 8)
@@ -528,7 +529,7 @@ def chomp_shark(dressed):
 
     fp = pelt(blue, two_tone, draw, cz, 0, gloss=.14)
     body = pelt(blue, two_tone, streak=0, gloss=.14)
-    head(c, cz, .76, .6, .62, .64, fp, 2.3, 2.3, 1.02, snout, neck=(1.2, .24, body), segs=44, rows=34)
+    head(c, cz, .76, .6, .62, .64, fp, 2.3, 2.3, 1.02, snout, neck=(1.2, .24, body), segs=44, rows=34 if dressed else 32)
 
     def fin_paint(q):
         col, h = pelt(blue, streak=0, gloss=.14)(q)
@@ -662,7 +663,8 @@ def ribbit_frank(dressed):
             f.ink("#2f5a20", f.aa(f.ell(s * .08, .12, .018, .028, -s * .5)))
     fp = pelt(green, spots, draw, cz, 0, gloss=.16)
     body = pelt(green, spots, streak=0, gloss=.16)
-    head(c, cz, .84, .6, .6, .56, fp, 2.3, 2.3, 1.08, neck=(1.15, .24, body))
+    head(c, cz, .84, .6, .6, .56, fp, 2.3, 2.3, 1.08, neck=(1.15, .24, body),
+         rows=28 if dressed else 27)
     for s in (1, -1):
         def eyeball(q, s=s):
             col, h = pelt(green, streak=0, gloss=.16)(q)
@@ -814,8 +816,9 @@ def bamboo_bao(dressed):
         col = over(col, black, q.aa(.0 - 1.0 * band_ + .5) * (z < 1.6))
         return over(col, black, (z < -.45) * 1.0)
     fp = pelt(white, None, draw, cz)
-    head(c, cz, .86, .68, .66, .72, fp, 2.3, 2.35, 1.12, neck=(1.35, .3, pelt(black)))
-    c.ball("Head", (0, -.62, cz - .28), (.34, .18, .22), fp, 24, 16, n=2.2, scale=1.8)
+    head(c, cz, .86, .68, .66, .72, fp, 2.3, 2.35, 1.12, neck=(1.35, .3, pelt(black)),
+         segs=38 if dressed else 34, rows=28 if dressed else 26)
+    c.ball("Head", (0, -.62, cz - .28), (.34, .18, .22), fp, *((24, 16) if dressed else (18, 12)), n=2.2, scale=1.8)
     c.ball("Head", (0, -.795, cz - .15), (.105, .06, .066), plain("#34262e", .5), 14, 9, n=2.4)
     for s in (1, -1):
         def ear(q, s=s):
@@ -1198,8 +1201,9 @@ def capy_pete(dressed):
             f.ink("#6a4428", f.aa(np.hypot(np.abs(f.x) - (.1 + .045 * (i % 4)), f.z + .24 + .033 * (i // 4)) - .008))
 
     fp = pelt(brown, tones, draw, cz, .2)
-    head(c, cz, .72, .52, .6, .66, fp, 3.0, 2.8, 1.04, neck=(1.25, .26, pelt(brown, tones, streak=.2)))
-    c.ball("Head", (0, -.46, cz - .2), (.46, .3, .34), fp, 26, 18, n=3.0, scale=1.6)
+    head(c, cz, .72, .52, .6, .66, fp, 3.0, 2.8, 1.04, neck=(1.25, .26, pelt(brown, tones, streak=.2)),
+         segs=38 if dressed else 34, rows=28 if dressed else 26)
+    c.ball("Head", (0, -.46, cz - .2), (.46, .3, .34), fp, *((26, 18) if dressed else (20, 14)), n=3.0, scale=1.6)
     c.ball("Head", (0, -.752, cz - .075), (.19, .05, .085), plain("#6e4630", .3, .08), 16, 10, n=3)
     for s in (1, -1):
         def ear(q, s=s):
@@ -1388,7 +1392,8 @@ def axo_lottie(dressed):
             f.ink("#c04a74", f.aa(f.ell(s * .07, -.05, .012, .018)))
     fp = pelt(pink, freckle, draw, cz, .03, gloss=.1)
     skin_ = pelt(pink, freckle, streak=.03, gloss=.1)
-    head(c, cz, .78, .55, .55, .56, fp, 2.5, 2.3, 1.08, neck=(1.12, .17, skin_))
+    head(c, cz, .78, .55, .55, .56, fp, 2.5, 2.3, 1.08, neck=(1.12, .17, skin_),
+         segs=38 if dressed else 32, rows=28 if dressed else 24)
     frill = lambda q: (over(over(q.flat(deep), gill, ss(.0, .5, q.v)), "#ff9cba", ss(.55, 1, q.v)), q.zero)  # noqa: E731
 
     def stalk(q):
@@ -1400,17 +1405,17 @@ def axo_lottie(dressed):
             root = np.array((s * .66, .06, cz + z0))
             d = unit(np.array((s * .78, .14, dz)))
             path = spline([root, root + d * ln * .5 + (0, 0, .07), root + d * ln + (0, 0, .02 if i < 2 else -.02)], 8)
-            c.tube("Head", path, resample([.11, .085, .035], 8), stalk, 8, bump=1)
+            c.tube("Head", path, resample([.11, .085, .035], 8), stalk, 8 if dressed else 7, bump=1)
             for j in range(1, 8):
                 t = unit(path[min(j + 1, 7)] - path[j - 1])
                 nrm = unit(np.cross(t, (0, 1, 0)))
                 for k in (-1, 1):
                     out = unit(nrm * k + t * .65)
                     ll = .13 * (1 - .35 * abs(j - 4) / 4)
-                    c.tube("Head", [path[j], path[j] + out * ll * .55, path[j] + out * ll], [.042, .038, .022], frill, 5, share="frill", ao=False)
+                    c.tube("Head", [path[j], path[j] + out * ll * .55, path[j] + out * ll], [.042, .038, .022], frill, 5 if dressed else 3, share="frill", ao=False)
     if not dressed:
         bare(c, 1.32, ak, 1.0, lk, 1.34, (.26, -1.72, .66, .34, .28), skin_, .155, "#7a5ac0", bib=True)
-        return c.finish(1.08, 1.31)
+        return c.finish(1.07, 1.31)
     c.hands(.155, skin_)
     c.limb("Leg", .25, 1.2, lk, skin_, rings=10, segs=14, rim=(False, False))
     mint, lilac, cream, butter = "#8ee0cd", "#a78be8", "#fff6ea", "#ffe27a"
